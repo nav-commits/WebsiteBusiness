@@ -27,12 +27,13 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
       <ScrollToTop />
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-white focus:p-4 focus:text-indigo-700">Skip to main content</a>
 
       {/* NAVBAR */}
       <Navbar />
 
       {/* MAIN CONTENT */}
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
         <Suspense
           fallback={
             <div className="pt-40 min-h-[60vh] text-center text-gray-600" role="status">

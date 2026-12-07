@@ -92,6 +92,19 @@ const Services = () => {
           </motion.div>
         </motion.section>
 
+        <section className="mx-auto max-w-5xl px-6 py-12" aria-labelledby="existing-website-services">
+          <h2 id="existing-website-services" className="text-3xl font-bold mb-4">Improve the website you already have</h2>
+          <p className="text-gray-600 mb-6">A complete redesign is not always necessary. I review your platform, existing code, and priorities before agreeing a focused project. I only take on technologies I can confidently support.</p>
+          <div className="space-y-4">
+            {[
+              ['Website Optimization & Fixes', 'Slow pages, awkward mobile layouts, broken forms, or confusing navigation can make it harder to contact you. I can assess and fix agreed issues, improve service pages, and simplify the inquiry journey.'],
+              ['Website SEO & Technical Optimization', 'Help search engines understand your website through scoped keyword research, page titles, headings, internal links, service content, crawlability, sitemaps, canonicals, structured data, and Search Console analysis. Relevant geographic terms can be included naturally.'],
+              ['Custom Web Development & Integrations', 'Practical frontend and backend development for custom forms, APIs, booking tools, database-driven features, calculators, or website-related workflows. Feasibility, access, security requirements, and third-party costs are assessed before a quote.'],
+            ].map(([title, description]) => <details key={title} className="surface-card p-6"><summary className="cursor-pointer font-bold text-lg">{title} — Request a Quote</summary><p className="mt-4 text-gray-600">{description}</p><p className="my-4 text-sm text-gray-600">These are examples, not a bundled checklist. Deliverables, supported platform, price in CAD, and timeline are agreed before work begins.</p><Button to={`/contact?service=${encodeURIComponent(title)}`} variant="secondary" className="px-5 py-3">Discuss This Service</Button></details>)}
+          </div>
+          <p className="mt-6 text-sm text-gray-600">Website SEO does not include Google Business Profile or Maps management, citations, review management, backlink campaigns, or guaranteed rankings, traffic, or inquiries. Any ongoing work needs its own scoped proposal.</p>
+        </section>
+
         {/* ================= TABS ================= */}
         <motion.section
           id="pricing"
@@ -387,7 +400,7 @@ const Services = () => {
           <h2 id="working-together-heading" className="text-2xl font-bold text-gray-900 mb-4">How project scope and support work</h2>
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 space-y-4 text-gray-700">
             <p><strong>Content and revisions:</strong> You supply approved copy, images, and business information for all packages unless content creation is separately quoted. Each revision round is one consolidated feedback list on the agreed design and pages. New features, additional pages, and a change of direction are quoted separately.</p>
-            <p><strong>Scheduling:</strong> You work directly with Nav. Project work and appointments are scheduled in selected evening slots, generally 7–9 p.m. Toronto time, and on weekends. These are appointment windows, not daily live-support hours. Each project gets an agreed start date based on available capacity. Delivery estimates run from that date, with approved content ready and timely feedback—not from the day you inquire.</p>
+            <p><strong>Scheduling:</strong> You work directly with Nav. Projects and consultations are scheduled based on availability and agreed timelines. Each project gets an agreed start date. Delivery estimates run from that date, with approved content ready and timely feedback—not from the day you inquire.</p>
             <p><strong>Care allowances:</strong> Monthly time covers maintenance, investigation, edits, reviews, and calls together. Unused time does not roll over. Work beyond the allowance requires an approved quote. Hosting, domains, paid software, new pages, and major repairs are separate unless explicitly included in your agreement.</p>
             <p><strong>Support:</strong> Response windows are confirmed in your agreement and are not completion guarantees. Care is scheduled support, not 24/7 monitoring or an emergency response service. Sites built elsewhere need a suitability review before a care plan starts.</p>
           </div>

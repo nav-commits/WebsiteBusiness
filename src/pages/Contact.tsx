@@ -120,7 +120,7 @@ const Contact = () => {
   };
 
   return (
-    <main className="pt-24 lg:pt-28">
+    <div className="pt-24 lg:pt-28">
       <Helmet>
         <title>Discuss Your Website Project | Toronto &amp; GTA | Nav Web Design</title>
         <meta
@@ -145,7 +145,7 @@ const Contact = () => {
         <p className="text-xl text-indigo-100 mb-8 max-w-3xl mx-auto">
           Tell me about your new website, redesign, or care needs. Project inquiries
           are free and do not require a paid audit. I’m GTA-based, serving Toronto
-          and surrounding communities, with appointments during selected evenings (generally 7–9 p.m. Toronto time) and weekends.
+          and surrounding communities. Consultations are scheduled by mutual availability. A free discovery call of approximately 15–20 minutes helps establish fit and next steps; it is not a website audit.
         </p>
       </motion.section>
 
@@ -204,6 +204,9 @@ const Contact = () => {
                 </label>
                 <input
                   id="contact-name"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
                   autoComplete="name"
                   placeholder="Your Name"
                   {...register("name", {
@@ -220,7 +223,7 @@ const Contact = () => {
                   }`}
                 />
                 {errors.name && (
-                  <p className="text-red-500 text-sm">
+                  <p id="name-error" role="alert" className="text-red-700 text-sm">
                     {errors.name.message}
                   </p>
                 )}
@@ -233,6 +236,9 @@ const Contact = () => {
                 </label>
                 <input
                   id="contact-email"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
                   autoComplete="email"
                   type="email"
                   placeholder="Your Email"
@@ -250,7 +256,7 @@ const Contact = () => {
                   }`}
                 />
                 {errors.email && (
-                  <p className="text-red-500 text-sm">
+                  <p id="email-error" role="alert" className="text-red-700 text-sm">
                     {errors.email.message}
                   </p>
                 )}
@@ -269,6 +275,9 @@ const Contact = () => {
                       <option value="">Select a service</option>
                       <option value="New website">New website</option>
                       <option value="Website redesign">Website redesign</option>
+                      <option>Website Optimization &amp; Fixes</option>
+                      <option>Website SEO &amp; Technical Optimization</option>
+                      <option>Custom Web Development &amp; Integrations</option>
                       <option value="SEO and conversion improvements">SEO &amp; conversion improvements</option>
                       <option value="Website care plan">Website care plan</option>
                       <option value="Website audit — $100 CAD">Website audit — $100 CAD / 60 minutes</option>
@@ -286,6 +295,7 @@ const Contact = () => {
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white outline-none transition focus:ring-2 focus:ring-[#5e17eb]"
                     >
                       <option value="">Select a range</option>
+                      <option value="Under $1,200 CAD">Under $1,200 CAD — focused improvements</option>
                       <option value="$1,200–$2,000">$1,200–$2,000</option>
                       <option value="$2,200–$3,500">$2,200–$3,500</option>
                       <option value="$4,000+">$4,000+</option>
@@ -301,8 +311,11 @@ const Contact = () => {
                 </label>
                 <textarea
                   id="contact-message"
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                   rows={6}
-                  placeholder="Tell me about your project"
+                  placeholder="Tell me about your project, your existing website URL (if any), and your main concern. Please do not include passwords or sensitive information."
                   {...register("message", {
                     required: "Message is required",
                     minLength: {
@@ -323,7 +336,7 @@ const Contact = () => {
                   }`}
                 />
                 {errors.message && (
-                  <p className="text-red-500 text-sm">
+                  <p id="message-error" role="alert" className="text-red-700 text-sm">
                     {errors.message.message}
                   </p>
                 )}
@@ -365,7 +378,7 @@ const Contact = () => {
                 </Button>
 
                 <p className="text-sm text-gray-500 text-center">
-                  I aim to reply within two business days, usually in the evening. No pressure and no obligation. Sending an inquiry does not reserve a project start date.
+                  I aim to reply within two business days. No pressure and no obligation. Sending an inquiry does not reserve a project start date.
                 </p>
 
                 {/* RESPONSE */}
@@ -388,7 +401,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

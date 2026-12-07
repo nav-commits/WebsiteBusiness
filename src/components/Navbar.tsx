@@ -10,6 +10,8 @@ const Navbar = () => {
   const location = useLocation();
   const navRef = useRef<HTMLElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const moreButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -26,6 +28,8 @@ const Navbar = () => {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (dropdownOpen) moreButtonRef.current?.focus();
+        else if (isOpen) mobileButtonRef.current?.focus();
         setDropdownOpen(false);
         setIsOpen(false);
       }
@@ -105,8 +109,8 @@ const Navbar = () => {
             <div ref={dropdownRef} className="relative">
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
+                ref={moreButtonRef}
                 aria-expanded={dropdownOpen}
-                aria-haspopup="true"
                 aria-controls="more-navigation"
                 className={`flex items-center rounded-xl px-4 py-2.5 text-[15px] font-semibold transition-all duration-200 ${
                   isMoreActive
@@ -185,6 +189,7 @@ const Navbar = () => {
           <div className="flex items-center xl:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
+              ref={mobileButtonRef}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
@@ -199,7 +204,7 @@ const Navbar = () => {
       {/* MOBILE MENU */}
       <AnimatePresence>
       {isOpen && (
-        <motion.div id="mobile-navigation" initial={{opacity:0,height:0}} animate={{opacity:1,height:"auto"}} exit={{opacity:0,height:0}} transition={{duration:.25}} className="overflow-hidden border-t border-slate-100 bg-white shadow-xl xl:hidden">
+        <motion.div id="mobile-navigation" initial={{opacity:0,height:0}} animate={{opacity:1,height:"auto"}} exit={{opacity:0,height:0}} transition={{duration:.25}} className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-slate-100 bg-white shadow-xl xl:hidden">
           <div className="mx-auto max-w-2xl space-y-1 px-2 py-5">
 
             {[...navigation, ...moreLinks].map((item) => (

@@ -59,7 +59,7 @@ const Home = () => {
               </h1>
 
               <p className="mx-auto mb-9 max-w-2xl text-lg leading-relaxed text-indigo-100 md:mx-0 md:text-xl">
-                Strategic web design for lawyers, contractors, consultants, healthcare providers, and established service businesses across the GTA—built to turn qualified visitors into calls and consultations.
+                I help GTA service businesses build credibility and create more opportunities for qualified inquiries through website design, website SEO, targeted improvements, and custom development. Work directly with the developer building or improving your website.
               </p>
 
               {/* CTA */}

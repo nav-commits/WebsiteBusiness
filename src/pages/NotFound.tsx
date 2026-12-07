@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Button } from "../components/Button";
 
 const NotFound = () => (
-  <main className="flex min-h-[75vh] items-center bg-slate-50 px-6 pb-20 pt-40 text-center">
+  <div className="flex min-h-[75vh] items-center bg-slate-50 px-6 pb-20 pt-40 text-center">
     <Helmet>
       <title>Page Not Found | Nav Web Design</title>
       <meta name="robots" content="noindex, follow" />
@@ -25,7 +25,7 @@ const NotFound = () => (
         </Button>
       </div>
     </div>
-  </main>
+  </div>
 );
 
 export default NotFound;

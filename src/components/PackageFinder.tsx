@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, RotateCcw, Sparkles } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import { Button } from "./Button";
 import { useAnalytics } from "../useAnalystics";
 
@@ -67,6 +67,8 @@ const questions: Question[] = [
 ];
 
 const recommendations = {
+  fixes: { name: 'Website Optimization & Fixes', price: 'Request a Quote', summary: 'Improve agreed issues on your existing website without assuming a rebuild is needed. Platform suitability and scope are reviewed first.', reasons: ['Mobile usability', 'Speed and form troubleshooting', 'Clearer inquiry paths', 'Individually scoped work'] },
+  seo: { name: 'Website SEO & Technical Optimization', price: 'Request a Quote', summary: 'A scoped website-based SEO project to improve content structure and technical search foundations. No ranking guarantees or off-site campaigns.', reasons: ['On-page improvements', 'Crawlability and indexability', 'Search Console review', 'Agreed pages and deliverables'] },
   essentials: {
     name: "Website Essentials",
     price: "From $1,200 CAD",
@@ -93,6 +95,7 @@ const recommendations = {
 type RecommendationKey = keyof typeof recommendations;
 
 const getRecommendation = (answers: Answers): RecommendationKey => {
+  if (answers.stage === 'underperforming') return answers.goal === 'seo' ? 'seo' : 'fixes';
   if (answers.investment === "custom-growth" || answers.stage === "scaling" || answers.goal === "growth") {
     return "custom-growth";
   }
@@ -120,6 +123,10 @@ const PackageFinder = () => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [hasStarted, setHasStarted] = useState(false);
+  const stepHeading = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (hasStarted) stepHeading.current?.focus({ preventScroll: true });
+  }, [step, hasStarted]);
   const { trackEvent } = useAnalytics(false);
   const isComplete = step >= questions.length;
 
@@ -148,7 +155,7 @@ const PackageFinder = () => {
       });
     }
 
-    window.setTimeout(() => setStep((current) => current + 1), 140);
+    setStep(step + 1);
   };
 
   const restart = () => {
@@ -160,7 +167,7 @@ const PackageFinder = () => {
 
   const contactParams = new URLSearchParams({
     package: recommendationKey,
-    service: serviceFromStage[answers.stage || ""] || "Not sure yet",
+    service: recommendationKey === 'fixes' ? 'Website Optimization & Fixes' : recommendationKey === 'seo' ? 'Website SEO & Technical Optimization' : serviceFromStage[answers.stage || ""] || "Not sure yet",
     budget: questions.find((question) => question.key === "investment")?.options.find((option) => option.value === answers.investment)?.label.replace("I am not sure yet", "Not sure yet") || "",
     industry: answers.industry || "other",
     source: "package-finder",
@@ -172,7 +179,7 @@ const PackageFinder = () => {
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <p className="section-eyebrow">60-second package finder</p>
           <h2 id="package-finder-heading" className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-            Not sure which website package fits?
+            Not sure which website service fits?
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
             Answer four quick questions and get a practical recommendation. No email required.
@@ -182,7 +189,7 @@ const PackageFinder = () => {
         <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50 shadow-[0_30px_80px_-48px_rgba(15,23,42,.55)]">
           <div className="border-b border-slate-200 bg-white px-6 py-5 sm:px-8">
             <div className="flex items-center justify-between gap-4 text-sm">
-              <span className="font-bold text-slate-900">
+              <span ref={stepHeading} tabIndex={-1} role="status" className="font-bold text-slate-900">
                 {isComplete ? "Your recommendation" : `Question ${step + 1} of ${questions.length}`}
               </span>
               <span className="text-slate-500">No contact details required</span>
@@ -274,8 +281,8 @@ const PackageFinder = () => {
                       >
                         Discuss My Recommendation
                       </Button>
-                      <Button to="/services#pricing" variant="secondary" className="!border-slate-300 !bg-white !bg-none px-7 py-3 !text-[#5e17eb] shadow-none hover:!bg-indigo-50">
-                        Compare Packages
+                      <Button to={recommendationKey === 'fixes' || recommendationKey === 'seo' ? '/services#existing-website-services' : '/services#pricing'} variant="secondary" className="!border-slate-300 !bg-white !bg-none px-7 py-3 !text-[#5e17eb] shadow-none hover:!bg-indigo-50">
+                        {recommendationKey === 'fixes' || recommendationKey === 'seo' ? 'Explore Services' : 'Compare Packages'}
                       </Button>
                     </div>
 

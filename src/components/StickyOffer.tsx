@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaTimes } from "react-icons/fa";
 
 const STORAGE_KEY = "strategyConsultationOfferDismissed";
 
 const StickyOffer = () => {
+  const { pathname } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
 
@@ -22,7 +23,7 @@ const StickyOffer = () => {
     setTimeout(() => setIsVisible(false), 300);
   };
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname === '/contact') return null;
 
   const transitionClasses = `transition-all duration-300 ease-out ${
     hasEntered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
