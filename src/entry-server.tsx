@@ -3,8 +3,12 @@ import { renderToPipeableStream } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
+import { BlogSnapshotContext, blogPostQuery, type BlogSnapshot } from './data/blogPrerender';
+import { client } from './SanityClient/sanityClient';
 
-export const render = (url: string) =>
+export const loadBlogPost = (slug: string) => client.withConfig({ useCdn: false }).fetch(blogPostQuery, { slug });
+
+export const render = (url: string, blogSnapshot: BlogSnapshot = {}) =>
   new Promise<string>((resolve, reject) => {
     const helmetContext = {};
     let didError = false;
@@ -12,7 +16,7 @@ export const render = (url: string) =>
     const stream = renderToPipeableStream(
       <HelmetProvider context={helmetContext}>
         <StaticRouter location={url}>
-          <App />
+          <BlogSnapshotContext.Provider value={blogSnapshot}><App /></BlogSnapshotContext.Provider>
         </StaticRouter>
       </HelmetProvider>,
       {

@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -38,6 +38,8 @@ const PortfolioDetail = () => {
     undefined
   );
   const seoFallback = slug ? portfolioSeoFallbacks[slug] : undefined;
+  const enrichment = slug ? portfolioDetails[slug] : undefined;
+  const relatedIndustry = slug ? industrySlugByProject[slug] : undefined;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -86,6 +88,13 @@ const PortfolioDetail = () => {
             </p>
           </div>
         </section>
+        {enrichment && <section className="max-w-4xl mx-auto py-16 px-6">
+          <Card className="surface-card space-y-8 p-6 sm:p-10">
+            <h2 className="text-lg font-semibold text-gray-900">What I Built</h2>
+            <ul className="space-y-3 text-gray-700">{enrichment.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+            {relatedIndustry && <Link className="font-semibold text-[#5e17eb] underline" to={`/industries/${relatedIndustry.slug}`}>Web Design for {relatedIndustry.label}</Link>}
+          </Card>
+        </section>}
       </div>
     );
   }
@@ -100,9 +109,6 @@ const PortfolioDetail = () => {
       </div>
     );
   }
-
-  const enrichment = slug ? portfolioDetails[slug] : undefined;
-  const relatedIndustry = slug ? industrySlugByProject[slug] : undefined;
 
   return (
     <div className="pt-28">

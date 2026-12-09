@@ -23,11 +23,11 @@ export const industryPages: IndustryPageData[] = [
     label: "Web Design for Toronto Lawyers",
     seoTitle: "Law Firm Web Design Toronto | Nav Web Design",
     eyebrow: "Legal website design",
-    title: "Law Firm Websites Built to Earn Trust Before the First Call",
+    title: "Toronto Law Firm Web Design Built Around Trust and Consultations",
     description:
-      "Strategic websites for Toronto and GTA law firms that need to explain their practice areas clearly, establish credibility, and turn high-intent visitors into consultation requests.",
+      "Work directly with Nav on website design and development for Toronto and GTA law firms. Make practice areas, lawyer profiles, and the next step clear for prospective clients researching legal help.",
     metaDescription:
-      "Toronto law firm web design focused on trust, clear practice-area pages, local SEO, and qualified consultation inquiries.",
+      "Law firm web design for Toronto and the GTA. Work directly with Nav on practice-area pages, SEO foundations and consultation paths. View legal client projects.",
     challenges: [
       {
         title: "Trust must happen quickly",
@@ -56,17 +56,17 @@ export const industryPages: IndustryPageData[] = [
       {
         title: "PSR Law",
         slug: "psr-law",
-        context: "Real estate law website with clear consultation pathways.",
+        context: "Real estate law website with practice-area navigation, direct call links, and appointment-request pathways.",
       },
       {
         title: "Mars Law",
         slug: "mars-law",
-        context: "Multi-practice firm structure supported by individual lawyer profiles.",
+        context: "Multi-practice law firm website with individual lawyer profiles and a consultation booking form.",
       },
       {
         title: "Vik Ghankas Law Group",
         slug: "vik-ghankas-law-group",
-        context: "Focused family-law positioning built around direct communication.",
+        context: "Family-law website focused on direct lawyer communication and consultation requests in the Lower Mainland.",
       },
     ],
     packageName: "Lead Generation Website",
@@ -82,12 +82,17 @@ export const industryPages: IndustryPageData[] = [
       {
         question: "Can the website support consultation requests?",
         answer:
-          "Yes. I can connect a booking tool or build an inquiry flow that collects the information your firm needs before responding.",
+          "Yes. I can connect a booking tool or build an inquiry flow within the agreed project scope. We plan a clear next step for prospective clients and avoid asking for confidential legal details in a general website form.",
       },
       {
         question: "Do you guarantee Google rankings?",
         answer:
-          "No credible designer can guarantee a ranking. I build strong technical and on-page SEO foundations and recommend the next steps needed for ongoing local visibility.",
+          "No. Website SEO foundations can include page titles, headings, internal links, and crawlable practice-area content. Scoped website SEO improvements are available separately; ongoing SEO campaigns and Google Business Profile management are not offered. Rankings and inquiry volumes are not guaranteed.",
+      },
+      {
+        question: "Can you improve an existing law firm website instead of rebuilding it?",
+        answer:
+          "Yes, subject to a review of the platform and scope. I can assess mobile usability, practice-area navigation, inquiry forms, and website SEO foundations. A free project conversation establishes fit; the optional $100 CAD, 60-minute Website Audit & Strategy Session provides a focused review and three prioritized recommendations, not a full technical audit or implementation.",
       },
     ],
   },

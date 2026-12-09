@@ -88,7 +88,7 @@ const IndustryDetail = () => {
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="section-eyebrow">The buying journey</p>
             <h2 id="industry-challenges-heading" className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-              Your website has to answer the right questions
+              {industry.slug === 'lawyers' ? 'Help prospective clients understand your legal services' : 'Your website has to answer the right questions'}
             </h2>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
@@ -113,7 +113,8 @@ const IndustryDetail = () => {
         <div className="section-shell grid items-start gap-12 lg:grid-cols-[1fr_.9fr]">
           <div>
             <p className="section-eyebrow">Recommended foundation</p>
-            <h2 className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">What I would prioritize</h2>
+            <h2 className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">{industry.slug === 'lawyers' ? 'Website design and development priorities for law firms' : 'What I would prioritize'}</h2>
+            {industry.slug === 'lawyers' && <p className="mt-5 leading-relaxed text-slate-600">Plan your practice-area pages around the services your firm actually provides, with approved lawyer biographies and a clear consultation request process. Compare <Link className="underline" to="/services#pricing">website packages and scope</Link>, or explore <Link className="underline" to="/services#existing-website-services">website SEO foundations and targeted improvements</Link> for an existing site.</p>}
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {industry.priorities.map((priority) => (
                 <li key={priority} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-700">
@@ -133,6 +134,7 @@ const IndustryDetail = () => {
               Check Your Best Fit
             </Button>
             <p className="mt-4 text-center text-xs text-slate-500">Final scope is confirmed before work begins.</p>
+            {industry.slug === 'lawyers' && <p className="mt-5 leading-relaxed text-slate-600">For more context, read <Link className="underline" to="/blog/how-a-professional-website-helps-local-businesses-get-more-clients">how a professional website supports client inquiries</Link>.</p>}
           </aside>
         </div>
       </section>
@@ -144,7 +146,7 @@ const IndustryDetail = () => {
               <div>
                 <p className="section-eyebrow">Relevant client work</p>
                 <h2 id="related-work-heading" className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-                  See the thinking in context
+                  {industry.slug === 'lawyers' ? 'Law firm website projects: PSR Law, Mars Law and Vik Ghankas' : 'See the thinking in context'}
                 </h2>
               </div>
               <Link to="/portfolio" className="inline-flex items-center gap-2 font-bold text-[#5e17eb]">
@@ -178,7 +180,7 @@ const IndustryDetail = () => {
           <div className="text-center">
             <p className="section-eyebrow">Common questions</p>
             <h2 id="industry-faq-heading" className="mt-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-              What clients usually ask
+              {industry.slug === 'lawyers' ? 'Law firm web design questions' : 'What clients usually ask'}
             </h2>
           </div>
           <div className="mt-10 space-y-4">
@@ -200,7 +202,7 @@ const IndustryDetail = () => {
           <Search className="mx-auto h-9 w-9 text-indigo-200" aria-hidden="true" />
           <h2 className="mt-5 text-3xl font-black md:text-4xl">Ready for a website built around your clients?</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-indigo-100">
-            Tell me what your business needs to improve and I’ll recommend a practical scope—without pushing you into a larger package.
+            {industry.slug === 'lawyers' ? 'Discuss your law firm’s website, practice areas, and consultation process directly with Nav. Project inquiries are free; you do not need to purchase an audit to discuss a new website or redesign.' : 'Tell me what your business needs to improve and I’ll recommend a practical scope—without pushing you into a larger package.'}
           </p>
           <Button
             to={`/contact?${contactParams.toString()}`}

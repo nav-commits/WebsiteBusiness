@@ -96,7 +96,7 @@ const pageSchemas = (route) => {
       description: route.description,
       url: canonical,
       datePublished: route.datePublished,
-      dateModified: LAST_SIGNIFICANT_UPDATE,
+      dateModified: route.lastModified || LAST_SIGNIFICANT_UPDATE,
       author: {
         "@type": "Person",
         name: "Nav Dhamrait",
@@ -170,13 +170,23 @@ const outputPathFor = (routePath) => {
 };
 
 const template = await readFile(templatePath, "utf8");
-const { render } = await import(pathToFileURL(serverEntryPath).href);
+const { render, loadBlogPost } = await import(pathToFileURL(serverEntryPath).href);
 
 for (const route of seoRoutes) {
-  const appHtml = await render(route.path);
+  const snapshot = {};
+  if (route.type === 'article') {
+    const slug = route.path.split('/').pop();
+    const post = await loadBlogPost(slug);
+    if (!post?.title || !Array.isArray(post.content) || !post.content.length) {
+      throw new Error(`Missing published article content: ${route.path}. Refusing to publish an empty article.`);
+    }
+    snapshot[slug] = post;
+  }
+  const appHtml = await render(route.path, snapshot);
   const outputPath = outputPathFor(route.path);
   await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, buildHtml(template, route, appHtml), "utf8");
+  const state = Object.keys(snapshot).length ? `<script id="blog-snapshot" type="application/json">${JSON.stringify(snapshot).replaceAll('<', '\\u003c')}</script>` : '';
+  await writeFile(outputPath, buildHtml(template, route, appHtml).replace('</body>', `${state}</body>`), "utf8");
 }
 
 const notFoundRoute = {
@@ -199,7 +209,7 @@ ${seoRoutes
   .map(
     (route) => `  <url>
     <loc>${escapeXml(`${siteUrl}${route.path === "/" ? "/" : route.path}`)}</loc>
-    <lastmod>${LAST_SIGNIFICANT_UPDATE}</lastmod>
+    <lastmod>${route.lastModified || LAST_SIGNIFICANT_UPDATE}</lastmod>
   </url>`
   )
   .join("\n")}

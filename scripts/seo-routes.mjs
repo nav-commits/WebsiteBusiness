@@ -21,6 +21,7 @@ export const seoRoutes = [
   },
   {
     path: "/services",
+    lastModified: "2026-12-08",
     title: "Toronto Web Design Services & Pricing | Nav Web Design",
     description:
       "Explore transparent Toronto web design services and pricing for lawyers, contractors, consultants, healthcare providers, and established service businesses.",
@@ -77,9 +78,10 @@ export const seoRoutes = [
   },
   {
     path: "/industries/lawyers",
+    lastModified: "2026-12-08",
     title: "Law Firm Web Design Toronto | Nav Web Design",
     description:
-      "Toronto law firm web design focused on trust, clear practice-area pages, local SEO foundations, and qualified consultation inquiries.",
+      "Law firm web design for Toronto and the GTA. Work directly with Nav on practice-area pages, SEO foundations and consultation paths. View legal client projects.",
     label: "Law Firm Web Design",
     type: "industry",
     serviceType: "Law firm website design",
@@ -113,6 +115,7 @@ export const seoRoutes = [
   },
   {
     path: "/blog/how-a-professional-website-helps-local-businesses-get-more-clients",
+    lastModified: "2026-12-08",
     title: "How a Professional Website Helps Local Businesses Get More Clients | Nav Web Design",
     description:
       "Learn how professional website design builds trust, improves local visibility, and turns more visitors into inquiries for service businesses.",
@@ -122,6 +125,7 @@ export const seoRoutes = [
   },
   {
     path: "/blog/what-every-small-business-website-needs-in-2026",
+    lastModified: "2026-12-08",
     title: "What Every Small Business Website Needs in 2026 | Nav Web Design",
     description:
       "A practical guide to mobile design, speed, SEO, calls to action, security, and content every small business website needs in 2026.",
@@ -143,6 +147,7 @@ export const seoRoutes = [
     ["ajay-kalha-tax-services", "Ajay Kalha Tax Services", "An accounting website case study that presents tax and bookkeeping services clearly and guides new client inquiries."],
   ].map(([slug, name, description]) => ({
     path: `/portfolio/${slug}`,
+    lastModified: slug === "gta-lec" ? undefined : "2026-12-08",
     title: `${name} | Toronto Web Design Case Study`,
     description,
     label: `${name} Case Study`,

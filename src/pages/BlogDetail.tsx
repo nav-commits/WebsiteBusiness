@@ -1,5 +1,5 @@
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Card } from "../components/Card";
 import { Button } from "../components/Button";
@@ -8,6 +8,7 @@ import { client } from "../SanityClient/sanityClient";
 import { PortableText } from "@portabletext/react";
 import { BlogPost } from "../types/BlogPost/blogPost";
 import { blogSeoFallbacks } from "../data/seoFallbacks";
+import { BlogSnapshotContext, blogPostQuery } from "../data/blogPrerender";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -15,34 +16,28 @@ const fadeInUp = {
 };
 const BlogDetail = () => {
   const { slug } = useParams();
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
+  const snapshot = useContext(BlogSnapshotContext);
+  const initialPost = slug ? snapshot[slug] : undefined;
+  const [post, setPost] = useState<BlogPost | null>(initialPost || null);
+  const [loading, setLoading] = useState(!initialPost);
   const [failed, setFailed] = useState(false);
   const seoFallback = slug ? blogSeoFallbacks[slug] : undefined;
   useEffect(() => {
     if (!slug) return;
     let active = true;
-    setPost(null);
-    setLoading(true);
+    setPost(initialPost || null);
+    setLoading(!initialPost);
     setFailed(false);
     client
       .fetch(
-        `*[_type == "blogPost" && slug.current == $slug][0]{
-          _id,
-          title,
-          author,
-          publishedAt,
-          category,
-          excerpt,
-          content
-        }`,
+        blogPostQuery,
         { slug }
       )
-      .then((data) => { if (active) setPost(data); })
+      .then((data) => { if (active && data) setPost(data); })
       .catch(() => { if (active) setFailed(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [slug]);
+  }, [slug, initialPost]);
   if (!post) {
     return (
       <div className="pt-28" aria-busy={loading}>
@@ -79,7 +74,7 @@ const BlogDetail = () => {
       </Helmet>
       <motion.section
         className="page-hero py-20 text-white md:py-28"
-        initial="hidden"
+        initial={initialPost ? false : "hidden"}
         whileInView="visible"
         viewport={{ once: true }}
         variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
@@ -96,7 +91,7 @@ const BlogDetail = () => {
             variants={fadeInUp}
           >
             By {post.author} •{" "}
-            {new Date(post.publishedAt).toLocaleDateString()} • {post.category}
+            {new Date(post.publishedAt).toLocaleDateString('en-US', { timeZone: 'UTC' })} • {post.category}
           </motion.div>
         </div>
       </motion.section>
@@ -111,6 +106,7 @@ const BlogDetail = () => {
             <article className="prose max-w-none text-gray-700">
             <PortableText value={post.content ?? []} />
             </article>
+            <p className="text-gray-700">Apply these principles to your business: explore <Link className="underline" to="/services">website services and pricing</Link> or see how <Link className="underline" to="/industries/lawyers">law firm website design</Link> connects practice-area information with consultation requests.</p>
             <div className="flex justify-start mt-4">
               <Button to="/blog" variant="secondary" className="px-8 py-4" arrow>
                 Back to Blog

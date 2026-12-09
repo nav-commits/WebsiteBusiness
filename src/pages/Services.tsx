@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { CheckCircle, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -64,7 +65,7 @@ const Services = () => {
               className="text-xl md:text-2xl text-indigo-200 mb-10 leading-relaxed"
               variants={fadeInUp}
             >
-              Transparent website design packages and pricing for Toronto lawyers, contractors, consultants, healthcare providers, and service businesses that need credibility and more qualified inquiries.
+              Transparent website design packages and pricing for Toronto <Link className="underline" to="/industries/lawyers">lawyers</Link>, <Link className="underline" to="/industries/contractors">contractors</Link>, <Link className="underline" to="/industries/consultants">consultants</Link>, <Link className="underline" to="/industries/healthcare">healthcare providers</Link>, and service businesses that need credibility and more qualified inquiries.
             </motion.p>
 
             <Button
